@@ -34,7 +34,12 @@ class SuggestedProvider:
 
 # The proxy provider `autotok setup` recommends (our sponsor). Change the name and
 # url to switch sponsor, or set this to None to show no recommendation.
-SUGGESTED_PROXY_PROVIDER: SuggestedProvider | None = None
+# Byteful: paid placement, 8 December 2026 to 8 June 2027.
+SUGGESTED_PROXY_PROVIDER: SuggestedProvider | None = SuggestedProvider(
+    name="Byteful",
+    url="https://byteful.com/?utm_source=autotok-cli&utm_medium=cli-sponsor"
+        "&utm_campaign=tiktokautouploader_github_sponsorship",
+)
 
 
 def suggested_provider() -> SuggestedProvider | None:
