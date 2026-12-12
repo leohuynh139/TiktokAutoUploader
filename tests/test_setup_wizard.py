@@ -189,6 +189,21 @@ def test_manual_proxy_ctrl_c_removes_the_file_it_made(wizard):
     assert not AccountStore().exists("bob")
 
 
+def test_manual_proxy_ctrl_c_after_a_broken_edit_still_cancels_cleanly(wizard):
+    def break_file():
+        AccountStore().path_for("bob").write_text("{")
+        return "Yes, read the proxy"
+
+    def stop():
+        raise KeyboardInterrupt
+
+    ui = ScriptedUI("bob", "Yes, I'll add it", break_file, stop)
+    with pytest.raises(KeyboardInterrupt):
+        run_setup(AccountStore(), ui)
+    assert "Couldn't read the proxy" in ui.text
+    assert not AccountStore().path_for("bob").exists()
+
+
 def test_manual_proxy_on_an_existing_account_edits_its_file(wizard, saved_account):
     ui = ScriptedUI("alice", "Yes", "Yes, I'll add it", write_proxy("alice", "h.example:9:u:p"), "Later")
     assert run_setup(AccountStore(), ui) == 0

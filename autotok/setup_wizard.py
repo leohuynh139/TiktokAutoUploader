@@ -247,9 +247,22 @@ def _manual_proxy(ui: UI, store: AccountStore, name: str):
             if result is not None:
                 return result
     except BaseException:  # Ctrl+C: don't leave an empty account behind
-        if created and store.exists(name) and not store.load(name).has_session:
-            store.delete(name)
+        if created:
+            _remove_unfinished(store, name)
         raise
+
+
+def _remove_unfinished(store: AccountStore, name: str) -> None:
+    """Delete an account file this wizard made, unless it somehow holds a session. Never raises."""
+    try:
+        if store.load(name).has_session:
+            return
+    except Exception:  # unreadable (e.g. half-edited JSON): ours, and useless, so remove it
+        pass
+    try:
+        store.delete(name)
+    except OSError:
+        pass
 
 
 def _usable(proxy: Proxy) -> Proxy:
