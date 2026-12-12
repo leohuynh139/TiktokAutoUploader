@@ -19,16 +19,6 @@ def test_setup_needs_a_terminal(capsys):
     assert "autotok login -n <name> -p <proxy>" in capsys.readouterr().err
 
 
-@pytest.mark.parametrize("argv, shown", [(("setup",), True), (("-q", "setup"), False)])
-def test_setup_quiet_hides_the_sponsor(monkeypatch, argv, shown):
-    seen = {}
-    monkeypatch.setattr("autotok.setup_wizard.run_setup", lambda store, **kw: seen.update(kw) or 0)
-    monkeypatch.setattr("sys.stdin.isatty", lambda: True)
-    monkeypatch.setattr("sys.stdout.isatty", lambda: True)
-    assert run(*argv) == 0
-    assert seen["show_sponsor"] is shown
-
-
 def test_login_with_sessionid_and_proxy(capsys):
     assert run("login", "-n", "alice", "--sessionid", "s1", "--datacenter", "dc", "-p", "h.example:9") == 0
     acct = AccountStore().load("alice")
@@ -40,6 +30,17 @@ def test_login_refuses_to_overwrite_without_force(saved_account, capsys, monkeyp
     monkeypatch.setattr("autotok.auth.login_interactive", lambda *a, **k: called.append(k))
     assert run("login", "-n", "alice") == 0
     assert "already saved" in capsys.readouterr().out and not called
+
+
+def test_login_works_for_an_account_saved_with_only_a_proxy(monkeypatch):
+    # What `autotok setup` leaves when the proxy was added to the account file by hand.
+    from autotok import Account
+
+    AccountStore().save(Account(name="bob", proxy="http://u:p@h.example:8000"))
+    seen = {}
+    monkeypatch.setattr("autotok.auth.login_interactive", lambda name, **k: seen.update(k))
+    assert run("login", "-n", "bob") == 0
+    assert seen["proxy"] == "http://u:p@h.example:8000"
 
 
 def test_relogin_keeps_saved_proxy(saved_account, monkeypatch):

@@ -83,11 +83,6 @@ export interface ProxyProvider {
   proxy_format: string;
   steps: string[];
   sponsor: boolean;
-  blurb: string[];
-  offer: string;
-  promo_code: string;
-  /** A bought placement: badged "Sponsored". */
-  paid_placement: boolean;
 }
 
 export const Proxies = {

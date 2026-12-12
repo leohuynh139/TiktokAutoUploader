@@ -116,15 +116,14 @@ def cmd_setup(args, store: AccountStore) -> int:
         print("autotok setup is interactive; run it in a terminal. Without one, use:\n"
               "  autotok login -n <name> -p <proxy>", file=sys.stderr)
         return 2
-    # -q also hides the sponsored screen in the proxy step.
-    return run_setup(store, on_live_url=_show_live_url, show_sponsor=not args.quiet)
+    return run_setup(store, on_live_url=_show_live_url)
 
 
 def cmd_login(args, store: AccountStore) -> int:
     from .auth import import_session, login_interactive
 
     existing = store.load(args.name) if store.exists(args.name) else None
-    if existing and not args.force and not args.sessionid:
+    if existing and existing.has_session and not args.force and not args.sessionid:
         print(f"A session for '{args.name}' is already saved. Use --force to log in again.")
         return 0
     # Logging in again keeps the account's saved proxy unless -p is given.

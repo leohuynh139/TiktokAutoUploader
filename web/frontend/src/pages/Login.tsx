@@ -51,17 +51,6 @@ function ProviderSteps({ provider }: { provider: ProxyProvider }) {
       <a href={provider.signup_url} target="_blank" rel="noopener noreferrer" className="btn-secondary">
         Open {provider.name} <ExternalLink size={14} />
       </a>
-      {(provider.offer || provider.promo_code) && (
-        <p>
-          {provider.offer || "Use code"}
-          {provider.promo_code && (
-            <>
-              {provider.offer ? " with code " : " "}
-              <span className="font-mono font-medium">{provider.promo_code}</span>
-            </>
-          )}
-        </p>
-      )}
       {provider.steps.length > 0 && (
         <ol className="list-decimal pl-4 space-y-0.5">
           {provider.steps.map(step => (
@@ -206,7 +195,7 @@ export default function LoginPage() {
                 onSelect={() => setProxyChoice(`provider:${p.key}`)}
                 title={`Get a proxy from ${p.name}`}
                 description={p.tagline}
-                badge={p.paid_placement ? "Sponsored" : p.sponsor ? "Sponsor" : undefined}
+                badge={p.sponsor ? "Sponsor" : undefined}
               />
             ))}
             <ChoiceRow

@@ -59,16 +59,16 @@ folder, so TikTok's signing scripts are copied into `go/signer_js`; CI checks th
 | `docker-compose.yml` | Runs the web app: `docker compose up --build` |
 | `cli.py` | Kept so `python cli.py ...` from 1.x still works |
 
-## Adding a proxy provider
+## Changing the recommended proxy provider
+
+`autotok setup` recommends one proxy provider (our sponsor). It is set by `SUGGESTED_PROXY_PROVIDER`
+in `autotok/proxy_providers.py`: a name and an `https://` link, nothing else. Edit those two values
+to change sponsor, or set it to `None` to show no recommendation. Nothing else needs to change.
+
+## Adding a proxy provider to the web app
 
 Add a `ProxyProvider` to `PROVIDERS` in `autotok/proxy_providers.py` (the module docstring has an
-example). `autotok setup` and the web app's login page pick it up; nothing else needs to change.
-
-A bought placement must set `paid_placement=True`, so users are told it is paid ("Sponsored" in the
-CLI and the web app). One paid placement at a time can also get the sponsored screen in
-`autotok setup`: set `SPONSORED_STEP` to its `key`. That single variable is what keeps the screen
-exclusive. Its `signup_url` must be `https://`, or the screen is not shown. At end of term, comment
-the entry out and set `SPONSORED_STEP = None`: still one file, no logic or test changes.
+example). The web app's login page picks it up; nothing else needs to change.
 
 ## Licensing of contributions
 

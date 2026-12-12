@@ -2,22 +2,17 @@
 
 ## Unreleased
 
-### Added
-- `autotok setup` can show one sponsored proxy suggestion inside its proxy step, before the proxy
-  menu. It is labelled as a paid placement and "not a recommendation", defaults to "No thanks",
-  appears at most once per machine per sponsor, never for an account that already has a proxy, and
-  makes no network request. Turn it off with `AUTOTOK_NO_SPONSOR=1`, `autotok -q setup`, or the
-  screen's "Don't show sponsor screens again" option (saved in `$AUTOTOK_HOME/state.json`). A set
-  `CI` variable also hides it. Sponsors are configured in `autotok/proxy_providers.py`
-  (`SPONSORED_STEP`, plus new `blurb`, `offer`, `promo_code` and `paid_placement` fields).
-- The web app's login page shows a provider's offer and promo code, and badges paid placements
-  "Sponsored". `GET /api/proxy/providers` returns the new fields.
-
-- Byteful is the sponsored proxy provider in `autotok setup` and on the web app's login page
-  (paid placement until 8 June 2027).
-
 ### Changed
-- The setup proxy menu marks sponsors "(sponsored)" instead of "(sponsor)".
+- `autotok setup` asks "Would you like to use a proxy for this account?" with these options: our
+  recommended provider (a sponsor: it opens their sign-up page, then you paste the proxy), set up
+  your own proxy (paste and test it), add it to the account file yourself (setup shows the file,
+  waits while you edit it, then reads and tests the proxy), or no proxy. The recommended provider
+  is one entry, a name and a link, in `SUGGESTED_PROXY_PROVIDER` in `autotok/proxy_providers.py`.
+  The setup menu no longer lists the web app's `PROVIDERS`.
+
+### Fixed
+- `autotok login -n <name>` refused to log in to an account saved with a proxy but no session yet
+  ("already saved, use --force").
 
 ### Fixed
 - A proxy written as `http://host:port:user:pass` (the provider export format with a scheme added,
